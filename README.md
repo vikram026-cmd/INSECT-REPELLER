@@ -1,16 +1,17 @@
-# INSECT REPELLER – ESP8266
+# INSECT REPELLER 
 
-ESP8266 firmware with:
 
-* Smooth servo positioning controlled by Blynk V0.
-* Ultrasonic TRIG burst sweep controlled by Blynk V2.
-* Ultrasonic activity percentage reported to Blynk V1.
-* Periodic telemetry upload to Google Sheets through Google Apps Script.
+
+
+
+
+
+
 
 ## Project files
 
 ```text
-INSECT\_REPELLER/
+INSECT\\\\\\\_REPELLER/
 ├── incectreppler.ino
 ├── incectconfig.h
 ├── incectservo.h
@@ -21,29 +22,23 @@ INSECT\_REPELLER/
 ├── incectseceret.example.h
 └── README.md
 ```
+PUBLISHED CANVAS: https://docs.google.com/spreadsheets/d/e/2PACX-1vRDffVmYs-tkqtsjgF\_TtSNcnnbNwlpGApdm9YJ2TDu8p49Dqp\_dzagPCarxCJWiiD1HpR-blS7d1sH/pubhtml?gid=791739164\&single=true
 
 ## 1\. Credentials
 
 1. Open `incectseceret.h`.
-2. Replace `YOUR\_SSID` and `YOUR\_WIFI\_PASSWORD` with your Wi-Fi credentials.
-3. Replace `YOUR\_BLYNK\_DEVICE\_AUTH\_TOKEN` with the Auth Token from your Blynk device.
+2. Replace `YOUR\\\\\\\_SSID` and `YOUR\\\\\\\_WIFI\\\\\\\_PASSWORD` with your Wi-Fi credentials.
+3. Replace `YOUR\\\\\\\_BLYNK\\\\\\\_DEVICE\\\\\\\_AUTH\\\\\\\_TOKEN` with the Auth Token from your Blynk device.
 4. The supplied Google Apps Script URL and API token are already entered.
-5. Never commit `incectseceret.h` to a public repository.
 
-For a public Git repository, add this line to `.gitignore`:
-
-```gitignore
-incectseceret.h
-```
-
-Keep `incectseceret.example.h` in GitHub as the safe template.
+Keep `incectseceret.example.h` use it for your own credentials.
 
 ## 2\. Blynk setup
 
 Template:
 
-* Template ID: `\*\*\*\*\*\*\*\*\*`
-* Template name: `\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*`
+* Template ID: `\\\\\\\*\\\\\\\*\\\\\\\*\\\\\\\*\\\\\\\*\\\\\\\*\\\\\\\*\\\\\\\*\\\\\\\*`
+* Template name: `\\\\\\\*\\\\\\\*\\\\\\\*\\\\\\\*\\\\\\\*\\\\\\\*\\\\\\\*\\\\\\\*\\\\\\\*\\\\\\\*\\\\\\\*\\\\\\\*\\\\\\\*\\\\\\\*\\\\\\\*\\\\\\\*`
 
 Create these datastreams exactly:
 
@@ -76,31 +71,31 @@ The servo must use a suitable external regulated supply. Join the external suppl
 
 The firmware uses TRIG only, with no ECHO or distance measurement.
 
-**Important:**Do not connect a raw high-power transducer directly to an ESP8266 GPIO.
+\*\*Important:\*\*Do not connect a raw high-power transducer directly to an ESP8266 GPIO.
 
 ## 4\. Adjustable timing
 
 Edit `incectconfig.h`:
 
 ```cpp
-#define SERVO\_STEP\_SIZE             1
-#define SERVO\_STEP\_DELAY\_MS         15
+#define SERVO\\\\\\\_STEP\\\\\\\_SIZE             1
+#define SERVO\\\\\\\_STEP\\\\\\\_DELAY\\\\\\\_MS         15
 
-#define ULTRASONIC\_MIN\_INTERVAL\_MS  70
-#define ULTRASONIC\_MAX\_INTERVAL\_MS  500
-#define ULTRASONIC\_INTERVAL\_STEP\_MS 10
+#define ULTRASONIC\\\\\\\_MIN\\\\\\\_INTERVAL\\\\\\\_MS  70
+#define ULTRASONIC\\\\\\\_MAX\\\\\\\_INTERVAL\\\\\\\_MS  500
+#define ULTRASONIC\\\\\\\_INTERVAL\\\\\\\_STEP\\\\\\\_MS 10
 ```
 
 Servo:
 
-* Increase `SERVO\_STEP\_DELAY\_MS` for slower movement.
+* Increase `SERVO\\\\\\\_STEP\\\\\\\_DELAY\\\\\\\_MS` for slower movement.
 * Decrease it for faster movement.
-* Keep `SERVO\_STEP\_SIZE` at 1 for fine movement.
+* Keep `SERVO\\\\\\\_STEP\\\\\\\_SIZE` at 1 for fine movement.
 
 Ultrasonic:
 
 * Interval sweeps 70 → 80 → ... → 500 → ... → 70 ms.
-* `ULTRASONIC\_HIGH\_US` controls the TRIG HIGH pulse width.
+* `ULTRASONIC\\\\\\\_HIGH\\\\\\\_US` controls the TRIG HIGH pulse width.
 
 ## 5\. Arduino IDE setup
 
@@ -111,7 +106,7 @@ Ultrasonic:
    * Blynk
    * ESP8266 board package (includes ESP8266WiFi, ESP8266HTTPClient and BearSSL)
    * Servo library compatible with ESP8266
-4. Keep all project files in one folder named `INSECT\_REPELLER`.
+4. Keep all project files in one folder named `INSECT\\\\\\\_REPELLER`.
 5. Open `incectreppler.ino`.
 6. Select the correct COM port and upload.
 
@@ -121,15 +116,15 @@ The Apps Script expects this JSON:
 
 ```json
 {
-  "token": "YOUR\_API\_TOKEN",
-  "device\_id": "INSECT-01",
+  "token": "YOUR\\\\\\\_API\\\\\\\_TOKEN",
+  "device\\\\\\\_id": "INSECT-01",
   "servo": 90,
   "ultrasonic": true,
-  "ultrasonic\_status": 85
+  "ultrasonic\\\\\\\_status": 85
 }
 ```
 
-The `INSECT\_DATA` tab should have:
+The `INSECT\\\\\\\_DATA` tab should have:
 
 |Timestamp|Device ID|Servo|Ultrasonic|Ultrasonic Status|
 |-|-|-:|-|-:|

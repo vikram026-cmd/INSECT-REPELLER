@@ -22,8 +22,7 @@ INSECT\\\\\\\_REPELLER/
 ├── incectseceret.example.h
 └── README.md
 ```
-PUBLISHED CANVAS: https://docs.google.com/spreadsheets/d/e/2PACX-1vRDffVmYs-tkqtsjgF\_TtSNcnnbNwlpGApdm9YJ2TDu8p49Dqp\_dzagPCarxCJWiiD1HpR-blS7d1sH/pubhtml?gid=791739164\&single=true
-
+PUBLISHED CANVAS: https://docs.google.com/spreadsheets/d/e/2PACX-1vRDffVmYs-tkqtsjgF_TtSNcnnbNwlpGApdm9YJ2TDu8p49Dqp_dzagPCarxCJWiiD1HpR-blS7d1sH/pubhtml?gid=791739164&single=true
 ## 1\. Credentials
 
 1. Open `incectseceret.h`.
